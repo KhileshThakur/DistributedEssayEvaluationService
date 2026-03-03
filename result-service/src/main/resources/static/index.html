@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Essay Evaluation System</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+            background: #f4f6f9;
+        }
+        h2 { color: #333; }
+        input, textarea, button {
+            padding: 8px;
+            margin: 5px 0;
+            width: 100%;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .card {
+            background: white;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 6px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<h2>Submit Essay</h2>
+
+<input id="essayId" placeholder="Essay ID"/>
+<input id="studentId" placeholder="Student ID"/>
+<textarea id="text" rows="4" placeholder="Write your paragraph here"></textarea>
+<button onclick="submitEssay()">Submit</button>
+
+<h2>Total Evaluated Essays</h2>
+<button onclick="loadCount()">Refresh Count</button>
+<div id="count"></div>
+
+<h2>All Results</h2>
+<button onclick="loadResults()">Load Results</button>
+<div id="results"></div>
+
+<script>
+
+    function submitEssay() {
+        fetch("http://localhost:8081/essays", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                essayId: document.getElementById("essayId").value,
+                studentId: document.getElementById("studentId").value,
+                text: document.getElementById("text").value
+            })
+        }).then(() => alert("Essay Submitted"));
+    }
+
+    function loadCount() {
+        fetch("http://localhost:8083/results/stats/count")
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById("count").innerText = "Total: " + data;
+            });
+    }
+
+    function loadResults() {
+        fetch("http://localhost:8083/results/all")
+            .then(res => res.json())
+            .then(data => {
+                let html = "";
+                data.forEach(r => {
+                    html += `
+                    <div class="card">
+                        <b>Essay:</b> ${r.essayId}<br>
+                        <b>Student:</b> ${r.studentId}<br>
+                        <b>Grade:</b> ${r.grade}<br>
+                        <b>Words:</b> ${r.wordCount}<br>
+                        <b>Readability:</b> ${r.readabilityScore}<br>
+                        <b>Plagiarism:</b> ${r.plagiarismScore}
+                    </div>
+                    `;
+                });
+                document.getElementById("results").innerHTML = html;
+            });
+    }
+
+</script>
+
+</body>
+</html>

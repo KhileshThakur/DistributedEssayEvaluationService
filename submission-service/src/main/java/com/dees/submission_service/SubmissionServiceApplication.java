@@ -1,0 +1,16 @@
+package com.dees.submission_service;
+
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@Slf4j
+@SpringBootApplication
+public class SubmissionServiceApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(SubmissionServiceApplication.class, args);
+        log.info("Submission Service is Active");
+	}
+
+}
