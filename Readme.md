@@ -372,7 +372,3 @@ PostgreSQL
 Docker
 HTML/CSS
 ```
-
----
-
-This is a portfolio-level distributed system project.
